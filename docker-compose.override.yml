@@ -2,6 +2,10 @@ services:
   db:
     ports:
       - "5432:5432"
+  mq:
+    ports:
+      - "5672:5672"
+      - "15672:15672"
   s3:
     image: minio/minio
     ports:
