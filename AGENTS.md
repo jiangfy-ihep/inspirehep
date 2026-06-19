@@ -307,6 +307,7 @@ on `dev`, which tracks `origin/dev` in the personal fork. The former
 |---|---|---|
 | `upstream` | `https://github.com/inspirehep/inspirehep` | official repository; fetch only, push URL disabled |
 | `origin` | `git@github.com:jiangfy-ihep/inspirehep.git` | personal fork; default push destination |
+| `ihep` | `git@code.ihep.ac.cn:jiangfy/inspirehep.git` | IHEP GitLab copy of `origin`; keep in sync |
 
 ```bash
 # Start with a clean working tree.
@@ -318,6 +319,7 @@ git pull --ff-only origin dev
 git merge upstream/master
 # Resolve conflicts and run the affected services' checks before pushing.
 git push origin dev
+git push ihep dev
 ```
 
 Merge upstream updates into published `dev`; do not rewrite shared history or
@@ -328,7 +330,8 @@ configuration; upstream migrated away from CRA. The optional
 upstream's `http://hep-web:8000` default for Docker. For `.gitignore` conflicts,
 merge the rules from both `dev` and upstream, preserving all exclusions and
 removing duplicates. This includes `CLAUDE.md` and the local `.envrc` rule.
-Do not assume additional remotes or hard-code proxy settings.
+Do not assume remotes beyond `upstream`, `origin`, and `ihep`, or hard-code
+proxy settings.
 
 The repository default branch is `master`. Create focused feature, fix,
 refactor, and chore branches from it unless the repository migrates to `main`
