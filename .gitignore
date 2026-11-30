@@ -98,4 +98,5 @@ venv.bak/
 # Agent
 ./codex/AGENTS.md
 CLAUDE.md
+AGENTS.md
 backend/inspirehep/config.py
